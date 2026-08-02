@@ -26,5 +26,12 @@
     "amount": 450.0,
     "category": "Food",
     "date": "2026-08-01"
+  },
+  {
+    "id": "eebef618-8e72-4645-aa94-eea33b995868",
+    "title": "Panner",
+    "amount": 180.0,
+    "category": "Food",
+    "date": "2026-08-02"
   }
 ]
