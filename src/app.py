@@ -27,6 +27,13 @@ def get_total():
     return jsonify(service.get_total(category)), 200
 
 
+@app.route("/expenses/summary/<int:year>/<int:month>", methods=["GET"])
+def monthly_summary(year, month):
+    if not (1 <= month <= 12):
+        return jsonify({"error": "Month must be between 1 and 12"}), 400
+    return jsonify(service.monthly_summary(year, month)), 200
+
+
 @app.route("/expenses/<expense_id>", methods=["DELETE"])
 def delete_expense(expense_id):
     if service.delete_expense(expense_id):

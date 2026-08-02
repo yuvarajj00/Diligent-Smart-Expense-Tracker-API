@@ -17,6 +17,7 @@ htmlcov/
 # IDEs
 .vscode/
 .idea/
+.vs/
 
 # OS
 .DS_Store

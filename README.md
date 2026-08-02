@@ -51,6 +51,7 @@ pytest
 | GET | `/expenses/total` | Total of all expenses |
 | GET | `/expenses/total?category=Food` | Total by category |
 | DELETE | `/expenses/<id>` | Delete an expense |
+| GET | `/expenses/summary/<year>/<month>` | Monthly summary |
 
 ## Sample Request
 
@@ -72,5 +73,19 @@ pytest
   "amount": 250.0,
   "category": "Food",
   "date": "2026-08-01"
+}
+```
+
+**GET /expenses/summary/2026/8**
+```json
+{
+  "year": 2026,
+  "month": 8,
+  "total": 550.0,
+  "count": 3,
+  "by_category": {
+    "Food": 500.0,
+    "Transport": 50.0
+  }
 }
 ```
