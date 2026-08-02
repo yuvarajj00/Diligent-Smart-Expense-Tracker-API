@@ -1,6 +1,6 @@
 import pytest
-from unittest.mock import patch, MagicMock
-from src import service
+from unittest.mock import patch
+import service
 
 SAMPLE = {
     "id": "abc-123",
@@ -11,7 +11,7 @@ SAMPLE = {
 }
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_add_expense(mock_storage):
     mock_storage.load.return_value = []
     result = service.add_expense(
@@ -23,14 +23,14 @@ def test_add_expense(mock_storage):
     mock_storage.save.assert_called_once()
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_expenses_no_filter(mock_storage):
     mock_storage.load.return_value = [SAMPLE]
     result = service.get_expenses()
     assert len(result) == 1
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_expenses_with_category(mock_storage):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "category": "Travel"}]
     result = service.get_expenses("food")
@@ -38,14 +38,14 @@ def test_get_expenses_with_category(mock_storage):
     assert len(result) == 1
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_total(mock_storage):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "amount": 100.0}]
     result = service.get_total()
     assert result["total"] == 350.0
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_total_by_category(mock_storage):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "category": "Travel", "amount": 500.0}]
     result = service.get_total("Food")
@@ -53,14 +53,14 @@ def test_get_total_by_category(mock_storage):
     assert result["category"] == "Food"
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_delete_expense_found(mock_storage):
     mock_storage.load.return_value = [SAMPLE]
     assert service.delete_expense("abc-123") is True
     mock_storage.save.assert_called_once_with([])
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_delete_expense_not_found(mock_storage):
     mock_storage.load.return_value = [SAMPLE]
     assert service.delete_expense("nonexistent") is False

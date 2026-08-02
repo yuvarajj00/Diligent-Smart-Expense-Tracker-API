@@ -1,5 +1,5 @@
-from src.models import Expense
-from src import storage
+from models import Expense
+import storage
 
 
 def add_expense(data: dict) -> dict:

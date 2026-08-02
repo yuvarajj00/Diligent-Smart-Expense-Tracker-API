@@ -1,7 +1,7 @@
 import pytest
 import json
 from unittest.mock import patch
-from src.app import app
+from app import app
 
 SAMPLE = {
     "id": "abc-123",
@@ -29,7 +29,7 @@ def post_expense(client, data=None):
 
 # --- POST /expenses ---
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_add_expense_success(mock_storage, client):
     mock_storage.load.return_value = []
     res = post_expense(client)
@@ -57,7 +57,7 @@ def test_add_expense_invalid_date(client):
 
 # --- GET /expenses ---
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_all_expenses(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE]
     res = client.get("/expenses")
@@ -65,7 +65,7 @@ def test_get_all_expenses(mock_storage, client):
     assert len(res.get_json()) == 1
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_expenses_by_category(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "category": "Travel"}]
     res = client.get("/expenses?category=Food")
@@ -76,7 +76,7 @@ def test_get_expenses_by_category(mock_storage, client):
 
 # --- GET /expenses/total ---
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_total(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "amount": 100.0}]
     res = client.get("/expenses/total")
@@ -84,7 +84,7 @@ def test_get_total(mock_storage, client):
     assert res.get_json()["total"] == 350.0
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_get_total_by_category(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE, {**SAMPLE, "category": "Travel", "amount": 500.0}]
     res = client.get("/expenses/total?category=Food")
@@ -96,14 +96,14 @@ def test_get_total_by_category(mock_storage, client):
 
 # --- DELETE /expenses/<id> ---
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_delete_expense_success(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE]
     res = client.delete("/expenses/abc-123")
     assert res.status_code == 200
 
 
-@patch("src.service.storage")
+@patch("service.storage")
 def test_delete_expense_not_found(mock_storage, client):
     mock_storage.load.return_value = [SAMPLE]
     res = client.delete("/expenses/does-not-exist")

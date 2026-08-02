@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "4a25645c-2b5c-427a-b61f-a0995540e988",
+    "title": "Lunch",
+    "amount": 250.0,
+    "category": "Food",
+    "date": "2026-08-01"
+  },
+  {
+    "id": "80e6b264-d376-45a3-87e3-eff74e3f0ce5",
+    "title": "Rent",
+    "amount": 4897.0,
+    "category": "House",
+    "date": "2026-08-02"
+  },
+  {
+    "id": "9addc674-b3a3-4b19-918e-c5b263cb1056",
+    "title": "BND - movie",
+    "amount": 350.0,
+    "category": "Entertainment",
+    "date": "2026-07-31"
+  }
+]

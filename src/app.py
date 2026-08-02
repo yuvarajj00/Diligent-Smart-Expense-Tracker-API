@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
-from src.models import Expense
-from src import service
+from models import Expense
+import service
 
 app = Flask(__name__)
 
