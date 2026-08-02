@@ -35,6 +35,8 @@ python src/app.py
 
 The API runs at `http://localhost:5000`.
 
+Swagger UI is available at `http://localhost:5000/apidocs`.
+
 ## Run Tests
 
 ```bash

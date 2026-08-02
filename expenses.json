@@ -19,5 +19,12 @@
     "amount": 350.0,
     "category": "Entertainment",
     "date": "2026-07-31"
+  },
+  {
+    "id": "528eb314-dc51-4fef-8329-a8618a60833a",
+    "title": "Biryani",
+    "amount": 450.0,
+    "category": "Food",
+    "date": "2026-08-01"
   }
 ]
